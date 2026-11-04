@@ -1,0 +1,252 @@
+{
+  "CARROUSEL": {
+    "round": "Round",
+    "prev": "Tour précédent",
+    "next": "Tour suivant",
+    "start": "Commencer",
+    "endTurn": "Fin du tour",
+    "pass": "Joueur suivant",
+    "passTip": "Passer au joueur suivant",
+    "turnOf": "Tour de",
+    "yourTurn": "À toi de jouer !",
+    "playing": "À jouer",
+    "noGM": "Aucun MJ connecté : impossible de passer le tour.",
+    "collapse": "Replier / déplier",
+    "roll": "Lancer l'initiative",
+    "unknown": "???",
+    "errorSheet": "Impossible d'ouvrir la fiche (voir la console F12).",
+    "errorAction": "Action impossible (voir la console F12).",
+    "keybinding": {
+      "toggle": "Afficher / masquer le carrousel de combat",
+      "next": "Tour suivant / fin du tour",
+      "prev": "Tour précédent (MJ)"
+    },
+    "themes": {
+      "auto": "Automatique (selon le système du monde)",
+      "fantasy": "D&D · Fantasy cuir et or",
+      "annees20": "CoC · Années 20 (Art Déco)",
+      "sombre": "Sombre (neutre)",
+      "minimal": "Minimal",
+      "newyork": "CoC · New York années 20 (laiton et brique)",
+      "montagnes": "CoC · Montagnes Hallucinées (glace)",
+      "parchemin": "D&D · Parchemin (clair)",
+      "sylvestre": "D&D · Sylvestre (elfique)",
+      "donjon": "D&D · Donjon de pierre",
+      "arcane": "D&D · Arcane",
+      "infernal": "D&D · Infernal",
+      "moderne": "CoC contemporain · Enquête moderne",
+      "classifie": "CoC contemporain · Dossier classifié (Delta Green)",
+      "neon": "CoC contemporain · Néon urbain",
+      "verre": "CoC contemporain · Verre dépoli (smartphone)",
+      "dossier": "CoC contemporain · Dossier de police (papier, clair)"
+    },
+    "settings": {
+      "enabled": {
+        "name": "Activer le carrousel",
+        "hint": "Réglage personnel : affiche le carrousel quand un combat est actif."
+      },
+      "theme": {
+        "name": "Thème",
+        "hint": "En mode automatique : fantasy pour D&D 5e, Années 20 pour L'Appel de Cthulhu, sombre pour les autres systèmes."
+      },
+      "position": {
+        "name": "Position",
+        "top": "En haut",
+        "bottom": "En bas"
+      },
+      "size": {
+        "name": "Taille des cartes",
+        "small": "Petite",
+        "medium": "Moyenne",
+        "large": "Grande"
+      },
+      "rotate": {
+        "name": "Le combattant actif en premier",
+        "hint": "Fait défiler les cartes pour que celui dont c'est le tour soit toujours à gauche."
+      },
+      "portrait": {
+        "name": "Image des cartes",
+        "actor": "Portrait de l'acteur",
+        "token": "Image du jeton"
+      },
+      "vitals": {
+        "name": "Points de vie visibles par les joueurs",
+        "hint": "Le MJ voit toujours tout.",
+        "owned": "Seulement leurs propres personnages",
+        "friendly": "Leurs personnages et les jetons amicaux",
+        "all": "Tous les combattants",
+        "none": "Aucun"
+      },
+      "playerAdvance": {
+        "name": "Qui peut passer au joueur suivant ?",
+        "hint": "Le MJ peut toujours passer le tour. « Tout joueur » demande qu'un MJ soit connecté : sa demande est relayée au MJ.",
+        "own": "Seulement le joueur dont c'est le tour",
+        "any": "Tout joueur (via le MJ connecté)"
+      },
+      "hideNames": {
+        "name": "Masquer les noms des ennemis",
+        "hint": "Les joueurs voient « ??? » pour les jetons non amicaux qu'ils ne possèdent pas."
+      },
+      "accentColor": {
+        "name": "Couleur d'accent personnalisée",
+        "hint": "Facultatif. Code hexadécimal (ex. #3fa7c9) qui remplace la couleur d'accent du thème pour ce monde. Laisser vide pour garder celle du thème."
+      },
+      "announce": {
+        "name": "Annonce du tour (bandeau)",
+        "hint": "Affiche brièvement au centre de l'écran à qui est le tour.",
+        "off": "Jamais",
+        "mine": "Seulement quand c'est mon tour",
+        "all": "À chaque tour"
+      },
+      "sound": {
+        "name": "Son au changement de tour",
+        "off": "Aucun",
+        "mine": "Seulement quand c'est mon tour",
+        "all": "À chaque tour"
+      },
+      "soundPath": {
+        "name": "Fichier son",
+        "hint": "Son joué à votre tour (personnel)."
+      },
+      "hitFx": {
+        "name": "Effets de dégâts et de soins",
+        "hint": "La carte tremble et flashe quand un personnage perd des PV, et un chiffre s'envole. Vert pour les soins."
+      },
+      "autoScroll": {
+        "name": "Suivre le tour dans le carrousel",
+        "hint": "Recentre automatiquement la carte du combattant actif à chaque changement de tour."
+      },
+      "cameraFollow": {
+        "name": "La caméra suit le jeton actif",
+        "hint": "Déplace la vue de la scène vers le jeton qui commence son tour.",
+        "off": "Non",
+        "mine": "Seulement quand c'est mon tour",
+        "all": "À chaque tour"
+      },
+      "turnTimer": {
+        "name": "Chronomètre de tour (secondes)",
+        "hint": "0 = désactivé. Une barre se vide sous l'en-tête à chaque tour. Le temps s'arrête quand le jeu est en pause."
+      },
+      "timerAutoPass": {
+        "name": "Passer le tour à la fin du temps",
+        "hint": "Quand le temps est écoulé, le MJ connecté passe automatiquement au combattant suivant."
+      },
+      "streamMode": {
+        "name": "Vue spectateur (stream)",
+        "hint": "Sur CE navigateur uniquement : affichage en lecture seule, sans boutons ni outils, avec annonce agrandie. Idéal pour un compte joueur « Stream » capturé dans OBS."
+      },
+      "enemyMystery": {
+        "name": "Mystère sur les ennemis",
+        "hint": "Pour les joueurs : cache l'initiative des ennemis (ou même leur identité) jusqu'à leur premier tour.",
+        "off": "Désactivé",
+        "init": "Cacher l'initiative (?)",
+        "mask": "Silhouette « ??? » + initiative cachée"
+      },
+      "hoverSheet": {
+        "name": "Mini-fiche au survol",
+        "hint": "Survoler une carte affiche un aperçu du personnage (CA, PV, sauvegardes…), selon ce que le réglage des PV autorise."
+      },
+      "autoSelect": {
+        "name": "Sélectionner le jeton du tour",
+        "hint": "Au début d'un tour, sélectionne le jeton pour que Token Action HUD s'ouvre sur ses actions.",
+        "off": "Désactivé",
+        "mine": "Seulement mes personnages (joueurs)",
+        "all": "Tous les tours"
+      }
+    },
+    "passTurn": "Passer le tour",
+    "tools": {
+      "pass": "Passer le tour",
+      "playNow": "Donner la main",
+      "reroll": "Lancer / relancer l'initiative",
+      "defeated": "Mettre KO / réveiller",
+      "hidden": "Masquer / montrer aux joueurs",
+      "remove": "Retirer du combat",
+      "editInit": "Modifier l'initiative",
+      "initTitle": "Initiative de {name}",
+      "confirmRemove": "Retirer {name} du combat ?",
+      "editHp": "Modifier les PV",
+      "hpTitle": "PV de {name}",
+      "hpHint": "-5 = dégâts, +3 = soins, 20 = valeur exacte.",
+      "hpInvalid": "Valeur non reconnue. Exemples : -5, +3, 20."
+    },
+    "nextUp": "Prochain",
+    "compact": "Mode compact / normal",
+    "menu": {
+      "sheet": "Ouvrir la fiche",
+      "hold": "Mettre en attente",
+      "unhold": "Lever l'attente",
+      "delay": "Retarder (passer après le suivant)",
+      "delayImpossible": "Impossible de retarder : personne ne joue après lui dans ce round.",
+      "addState": "Ajouter un état…",
+      "surprise": "Surpris (saute son premier tour)",
+      "unsurprise": "N'est plus surpris",
+      "jingle": "Jingle de ce personnage…",
+      "jingleRemove": "Retirer le jingle",
+      "jingleKeep": "Garder"
+    },
+    "pips": {
+      "action": "Action",
+      "bonus": "Action bonus",
+      "reaction": "Réaction",
+      "cocReaction": "Esquive / riposte"
+    },
+    "dragTip": "Glisser pour déplacer · double-clic pour replacer",
+    "zoomIn": "Agrandir les portraits (Ctrl + molette)",
+    "zoomOut": "Réduire les portraits (Ctrl + molette)",
+    "zoomReset": "Taille normale",
+    "endCombat": "Terminer le combat",
+    "endCombatShort": "Terminer",
+    "rollAll": "Tout lancer",
+    "rollAllTip": "Lancer l'initiative de tous ceux qui n'en ont pas",
+    "rollNPC": "PNJ",
+    "rollNPCTip": "Lancer l'initiative des PNJ seulement",
+    "rollMine": "Lancer mon initiative",
+    "rollMineTip": "Lancer l'initiative de mes personnages",
+    "timeOver": "Temps écoulé !",
+    "deathSave": "Jet de sauvegarde contre la mort",
+    "deathSuccess": "Réussites",
+    "deathFailure": "Échecs",
+    "states": {
+      "criticalWounds": "Blessure grave",
+      "unconscious": "Inconscient",
+      "dying": "Mourant",
+      "prone": "À terre",
+      "surprised": "Surpris",
+      "concentration": "Concentration",
+      "concentrationDC": "Concentration : jet de CON DD {dc}",
+      "ended": "{name} n'est plus : {status}.",
+      "dialogTitle": "État de {name}",
+      "status": "État",
+      "rounds": "Durée (rounds)",
+      "dialogHint": "0 = sans durée. Avec une durée, l'état se retire tout seul au début du tour du combattant, après ce nombre de tours."
+    },
+    "sheet": {
+      "init": "Init.",
+      "speed": "Vitesse",
+      "spellDC": "DD sorts",
+      "passivePerception": "Perc. passive",
+      "saves": "Jets de sauvegarde",
+      "luck": "Chance",
+      "build": "Carrure",
+      "db": "Bonus dégâts",
+      "characteristics": "Caractéristiques",
+      "hp": "PV"
+    },
+    "log": {
+      "title": "Journal de combat",
+      "open": "Journal de combat",
+      "clear": "Effacer le journal",
+      "empty": "Rien à signaler pour l'instant.",
+      "noCombat": "Aucun combat en cours.",
+      "dmg": "{name} perd {n} PV",
+      "heal": "{name} récupère {n} PV",
+      "turn": "Tour de {name}",
+      "round": "Nouveau round",
+      "defeat": "{name} est hors de combat",
+      "revive": "{name} est de retour",
+      "on": "{name} : {status}",
+      "off": "{name} n'est plus : {status}"
+    }
+  }
+}

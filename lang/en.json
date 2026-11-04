@@ -1,0 +1,252 @@
+{
+  "CARROUSEL": {
+    "round": "Round",
+    "prev": "Previous turn",
+    "next": "Next turn",
+    "start": "Begin",
+    "endTurn": "End turn",
+    "pass": "Next player",
+    "passTip": "Pass to the next player",
+    "turnOf": "Turn of",
+    "yourTurn": "Your turn!",
+    "playing": "Playing",
+    "noGM": "No GM connected: cannot pass the turn.",
+    "collapse": "Collapse / expand",
+    "roll": "Roll initiative",
+    "unknown": "???",
+    "errorSheet": "Could not open the sheet (see the F12 console).",
+    "errorAction": "Action failed (see the F12 console).",
+    "keybinding": {
+      "toggle": "Show / hide the combat carousel",
+      "next": "Next turn / end turn",
+      "prev": "Previous turn (GM)"
+    },
+    "themes": {
+      "auto": "Automatic (based on the world's system)",
+      "fantasy": "D&D · Fantasy leather and gold",
+      "annees20": "CoC · 1920s (Art Deco)",
+      "sombre": "Dark (neutral)",
+      "minimal": "Minimal",
+      "newyork": "CoC · 1920s New York (brass and brick)",
+      "montagnes": "CoC · Mountains of Madness (ice)",
+      "parchemin": "D&D · Parchment (light)",
+      "sylvestre": "D&D · Sylvan (elven)",
+      "donjon": "D&D · Stone dungeon",
+      "arcane": "D&D · Arcane",
+      "infernal": "D&D · Infernal",
+      "moderne": "CoC modern-day · Modern investigation",
+      "classifie": "CoC modern-day · Classified file (Delta Green)",
+      "neon": "CoC modern-day · Urban neon",
+      "verre": "CoC modern-day · Frosted glass (smartphone)",
+      "dossier": "CoC modern-day · Police file (paper, light)"
+    },
+    "settings": {
+      "enabled": {
+        "name": "Enable the carousel",
+        "hint": "Personal setting: shows the carousel while a combat is active."
+      },
+      "theme": {
+        "name": "Theme",
+        "hint": "In automatic mode: fantasy for D&D 5e, 1920s for Call of Cthulhu, dark for other systems."
+      },
+      "position": {
+        "name": "Position",
+        "top": "Top",
+        "bottom": "Bottom"
+      },
+      "size": {
+        "name": "Card size",
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large"
+      },
+      "rotate": {
+        "name": "Active combatant first",
+        "hint": "Scrolls the cards so the combatant whose turn it is stays on the left."
+      },
+      "portrait": {
+        "name": "Card image",
+        "actor": "Actor portrait",
+        "token": "Token image"
+      },
+      "vitals": {
+        "name": "Hit points visible to players",
+        "hint": "The GM always sees everything.",
+        "owned": "Only their own characters",
+        "friendly": "Their characters and friendly tokens",
+        "all": "All combatants",
+        "none": "None"
+      },
+      "playerAdvance": {
+        "name": "Who can pass to the next player?",
+        "hint": "The GM can always pass the turn. \"Any player\" needs a GM connected: the request is relayed to the GM.",
+        "own": "Only the player whose turn it is",
+        "any": "Any player (through the connected GM)"
+      },
+      "hideNames": {
+        "name": "Hide enemy names",
+        "hint": "Players see \"???\" for non-friendly tokens they do not own."
+      },
+      "accentColor": {
+        "name": "Custom accent colour",
+        "hint": "Optional. Hex code (e.g. #3fa7c9) overriding the theme's accent colour for this world. Leave empty to keep the theme's."
+      },
+      "announce": {
+        "name": "Turn announcement (banner)",
+        "hint": "Briefly shows whose turn it is in the middle of the screen.",
+        "off": "Never",
+        "mine": "Only on my turn",
+        "all": "Every turn"
+      },
+      "sound": {
+        "name": "Sound on turn change",
+        "off": "None",
+        "mine": "Only on my turn",
+        "all": "Every turn"
+      },
+      "soundPath": {
+        "name": "Sound file",
+        "hint": "Sound played on your turn (personal)."
+      },
+      "hitFx": {
+        "name": "Damage and healing effects",
+        "hint": "The card shakes and flashes when a character loses HP, and a number floats up. Green for healing."
+      },
+      "autoScroll": {
+        "name": "Follow the turn in the carousel",
+        "hint": "Automatically brings the active combatant's card into view on every turn change."
+      },
+      "cameraFollow": {
+        "name": "Camera follows the active token",
+        "hint": "Pans the scene view to the token starting its turn.",
+        "off": "No",
+        "mine": "Only on my turn",
+        "all": "Every turn"
+      },
+      "turnTimer": {
+        "name": "Turn timer (seconds)",
+        "hint": "0 = off. A bar drains under the header every turn. Time stops while the game is paused."
+      },
+      "timerAutoPass": {
+        "name": "Pass the turn when time is up",
+        "hint": "When time runs out, the connected GM automatically moves on to the next combatant."
+      },
+      "streamMode": {
+        "name": "Spectator view (stream)",
+        "hint": "On THIS browser only: read-only display with no buttons or tools and a larger turn banner. Ideal for a Stream player account captured in OBS."
+      },
+      "enemyMystery": {
+        "name": "Enemy mystery",
+        "hint": "For players: hides enemies' initiative (or even their identity) until their first turn.",
+        "off": "Off",
+        "init": "Hide initiative (?)",
+        "mask": "??? silhouette + hidden initiative"
+      },
+      "hoverSheet": {
+        "name": "Hover mini-sheet",
+        "hint": "Hovering a card shows a character preview (AC, HP, saves…), as far as the HP visibility setting allows."
+      },
+      "autoSelect": {
+        "name": "Select the turn's token",
+        "hint": "At the start of a turn, selects the token so Token Action HUD opens on its actions.",
+        "off": "Off",
+        "mine": "Only my characters (players)",
+        "all": "Every turn"
+      }
+    },
+    "passTurn": "Pass the turn",
+    "tools": {
+      "pass": "Pass the turn",
+      "playNow": "Give the turn",
+      "reroll": "Roll / reroll initiative",
+      "defeated": "Defeat / revive",
+      "hidden": "Hide / show to players",
+      "remove": "Remove from combat",
+      "editInit": "Edit initiative",
+      "initTitle": "Initiative of {name}",
+      "confirmRemove": "Remove {name} from combat?",
+      "editHp": "Edit HP",
+      "hpTitle": "HP of {name}",
+      "hpHint": "-5 = damage, +3 = healing, 20 = exact value.",
+      "hpInvalid": "Unrecognised value. Examples: -5, +3, 20."
+    },
+    "nextUp": "Next",
+    "compact": "Compact / normal mode",
+    "menu": {
+      "sheet": "Open sheet",
+      "hold": "Hold",
+      "unhold": "Cancel hold",
+      "delay": "Delay (act after the next one)",
+      "delayImpossible": "Cannot delay: nobody acts after them this round.",
+      "addState": "Add a condition…",
+      "surprise": "Surprised (skips first turn)",
+      "unsurprise": "No longer surprised",
+      "jingle": "This character's jingle…",
+      "jingleRemove": "Remove jingle",
+      "jingleKeep": "Keep"
+    },
+    "pips": {
+      "action": "Action",
+      "bonus": "Bonus action",
+      "reaction": "Reaction",
+      "cocReaction": "Dodge / fight back"
+    },
+    "dragTip": "Drag to move · double-click to reset",
+    "zoomIn": "Enlarge portraits (Ctrl + wheel)",
+    "zoomOut": "Shrink portraits (Ctrl + wheel)",
+    "zoomReset": "Normal size",
+    "endCombat": "End the combat",
+    "endCombatShort": "End",
+    "rollAll": "Roll all",
+    "rollAllTip": "Roll initiative for everyone who has none",
+    "rollNPC": "NPCs",
+    "rollNPCTip": "Roll initiative for NPCs only",
+    "rollMine": "Roll my initiative",
+    "rollMineTip": "Roll initiative for my characters",
+    "timeOver": "Time's up!",
+    "deathSave": "Death saving throw",
+    "deathSuccess": "Successes",
+    "deathFailure": "Failures",
+    "states": {
+      "criticalWounds": "Major wound",
+      "unconscious": "Unconscious",
+      "dying": "Dying",
+      "prone": "Prone",
+      "surprised": "Surprised",
+      "concentration": "Concentrating",
+      "concentrationDC": "Concentration: CON save DC {dc}",
+      "ended": "{name} is no longer: {status}.",
+      "dialogTitle": "Condition for {name}",
+      "status": "Condition",
+      "rounds": "Duration (rounds)",
+      "dialogHint": "0 = no duration. With a duration, the condition removes itself at the start of the combatant's turn, after that many turns."
+    },
+    "sheet": {
+      "init": "Init.",
+      "speed": "Speed",
+      "spellDC": "Spell DC",
+      "passivePerception": "Passive Perc.",
+      "saves": "Saving throws",
+      "luck": "Luck",
+      "build": "Build",
+      "db": "Damage bonus",
+      "characteristics": "Characteristics",
+      "hp": "HP"
+    },
+    "log": {
+      "title": "Combat log",
+      "open": "Combat log",
+      "clear": "Clear log",
+      "empty": "Nothing to report yet.",
+      "noCombat": "No combat in progress.",
+      "dmg": "{name} loses {n} HP",
+      "heal": "{name} recovers {n} HP",
+      "turn": "{name}'s turn",
+      "round": "New round",
+      "defeat": "{name} is out of the fight",
+      "revive": "{name} is back",
+      "on": "{name}: {status}",
+      "off": "{name} is no longer: {status}"
+    }
+  }
+}

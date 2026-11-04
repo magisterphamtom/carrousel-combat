@@ -1,0 +1,21 @@
+{
+  "id": "carrousel-combat",
+  "title": "Carrousel de Combat",
+  "description": "Un carrousel horizontal de cartes pour suivre l'initiative, avec des thèmes interchangeables (fantasy, Années 20, sombre, minimal) et des adaptateurs par système (D&D 5e, L'Appel de Cthulhu 7e).",
+  "version": "1.8.0",
+  "socket": true,
+  "authors": [{ "name": "magisterphamtom" }],
+  "compatibility": { "minimum": "13", "verified": "14" },
+  "esmodules": ["scripts/main.js"],
+  "styles": ["styles/carousel.css"],
+  "languages": [
+    { "lang": "fr", "name": "Français", "path": "lang/fr.json" },
+    { "lang": "en", "name": "English", "path": "lang/en.json" }
+  ],
+  "url": "https://github.com/magisterphamtom/carrousel-combat",
+  "manifest": "https://github.com/magisterphamtom/carrousel-combat/releases/latest/download/module.json",
+  "download": "https://github.com/magisterphamtom/carrousel-combat/releases/download/v1.8.0/module.zip",
+  "bugs": "https://github.com/magisterphamtom/carrousel-combat/issues",
+  "readme": "https://github.com/magisterphamtom/carrousel-combat/blob/main/README.md",
+  "license": "MIT"
+}

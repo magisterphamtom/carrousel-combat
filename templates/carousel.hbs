@@ -1,0 +1,140 @@
+{{#if active}}
+<div class="cc-bar {{#if myTurn}}my-turn{{/if}}">
+  <div class="cc-head">
+    <i class="cc-grip fa-solid fa-grip-vertical" data-tooltip="CARROUSEL.dragTip"></i>
+    <span class="cc-round">
+      {{localize "CARROUSEL.round"}} {{round}}
+      {{#if activeName}}<span class="cc-sep">·</span> <span class="cc-turnof">{{localize "CARROUSEL.turnOf"}} {{activeName}}</span>{{/if}}
+    </span>
+
+    {{#if myTurn}}<span class="cc-yourturn">{{localize "CARROUSEL.yourTurn"}}</span>{{/if}}
+
+    {{#if gmUnrolled}}
+      <button type="button" class="cc-btn cc-pulse" data-action="rollAll" data-tooltip="CARROUSEL.rollAllTip"><i class="fa-solid fa-dice-d20"></i> {{localize "CARROUSEL.rollAll"}}</button>
+      {{#if gmNpcUnrolled}}{{#if gmPcUnrolled}}
+      <button type="button" class="cc-btn" data-action="rollNPC" data-tooltip="CARROUSEL.rollNPCTip"><i class="fa-solid fa-dice-d20"></i> {{localize "CARROUSEL.rollNPC"}}</button>
+      {{/if}}{{/if}}
+    {{/if}}
+    {{#if myUnrolled}}
+      <button type="button" class="cc-btn cc-pulse" data-action="rollMine" data-tooltip="CARROUSEL.rollMineTip"><i class="fa-solid fa-dice-d20"></i> {{localize "CARROUSEL.rollMine"}}</button>
+    {{/if}}
+
+    {{#if isGM}}
+      {{#if started}}
+        <button type="button" class="cc-btn" data-action="prevTurn" data-tooltip="CARROUSEL.prev"><i class="fa-solid fa-backward-step"></i></button>
+        <button type="button" class="cc-btn" data-action="nextTurn" data-tooltip="CARROUSEL.next"><i class="fa-solid fa-forward-step"></i> {{localize "CARROUSEL.passTurn"}}</button>
+      {{else}}
+        <button type="button" class="cc-btn cc-start" data-action="startCombat"><i class="fa-solid fa-play"></i> {{localize "CARROUSEL.start"}}</button>
+      {{/if}}
+      <button type="button" class="cc-btn" data-action="openLog" data-tooltip="CARROUSEL.log.open"><i class="fa-solid fa-scroll"></i></button>
+      <button type="button" class="cc-btn cc-endcombat" data-action="endCombat" data-tooltip="CARROUSEL.endCombat"><i class="fa-solid fa-flag-checkered"></i> {{localize "CARROUSEL.endCombatShort"}}</button>
+    {{else if canPass}}
+      <button type="button" class="cc-btn cc-end {{#if myTurn}}cc-pulse{{/if}}" data-action="pass" data-tooltip="CARROUSEL.passTip">
+        <i class="fa-solid fa-forward-step"></i> {{#if myTurn}}{{localize "CARROUSEL.endTurn"}}{{else}}{{localize "CARROUSEL.pass"}}{{/if}}
+      </button>
+    {{/if}}
+
+    <span class="cc-zoom">
+      <button type="button" class="cc-btn" data-action="zoom" data-dir="-1" data-tooltip="CARROUSEL.zoomOut"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+      <button type="button" class="cc-btn cc-zoomval" data-action="zoomReset" data-tooltip="CARROUSEL.zoomReset">{{zoomPct}}%</button>
+      <button type="button" class="cc-btn" data-action="zoom" data-dir="1" data-tooltip="CARROUSEL.zoomIn"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+    </span>
+    <button type="button" class="cc-btn" data-action="toggleCompact" data-tooltip="CARROUSEL.compact">
+      <i class="fa-solid {{#if compact}}fa-expand{{else}}fa-compress{{/if}}"></i>
+    </button>
+    <button type="button" class="cc-btn cc-collapse" data-action="toggleCollapse" data-tooltip="CARROUSEL.collapse">
+      <i class="fa-solid {{#if collapsed}}fa-chevron-down{{else}}fa-chevron-up{{/if}}"></i>
+    </button>
+  </div>
+
+  {{#if timerSeconds}}
+  <div class="cc-timebar" data-total="{{timerSeconds}}">
+    <div class="cc-timefill"></div>
+    <span class="cc-timetext"></span>
+  </div>
+  {{/if}}
+
+  <div class="cc-track">
+    {{#each cards}}
+    <div class="cc-card {{this.classes}}" data-combatant-id="{{this.id}}" data-action="focus">
+      <div class="cc-face">
+        <div class="cc-portrait" style="background-image: url('{{this.img}}')"></div>
+        <div class="cc-shade"></div>
+        {{#if this.canRoll}}<div class="cc-rollflash"></div>{{/if}}
+
+        {{#if this.active}}<div class="cc-ribbon">{{localize "CARROUSEL.playing"}}</div>{{/if}}
+        {{#if this.next}}<div class="cc-nexttag">{{localize "CARROUSEL.nextUp"}}</div>{{/if}}
+
+        <div class="cc-badges">
+          {{#if this.targeted}}<i class="fa-solid fa-crosshairs"></i>{{/if}}
+          {{#if this.held}}<i class="fa-solid fa-hourglass-half" data-tooltip="CARROUSEL.menu.hold"></i>{{/if}}
+          {{#if this.hidden}}<i class="fa-solid fa-eye-slash"></i>{{/if}}
+        </div>
+        {{#if this.defeated}}<i class="cc-skull fa-solid fa-skull"></i>{{/if}}
+
+        {{#if this.states.length}}
+        <div class="cc-states">
+          {{#each this.states}}<i class="{{this.icon}}" data-tooltip="{{this.label}}"></i>{{/each}}
+        </div>
+        {{/if}}
+
+        {{#if this.canRoll}}
+        <button type="button" class="cc-rollbig" data-action="rollInit" data-tooltip="CARROUSEL.roll"><i class="fa-solid fa-dice-d20"></i></button>
+        {{/if}}
+
+        {{#if this.isGM}}
+        <div class="cc-tools">
+          {{#if this.started}}
+          <button type="button" data-action="playNow" data-tooltip="{{#if this.active}}CARROUSEL.tools.pass{{else}}CARROUSEL.tools.playNow{{/if}}"><i class="fa-solid {{#if this.active}}fa-forward-step{{else}}fa-play{{/if}}"></i></button>
+          {{/if}}
+          <button type="button" data-action="rollInit" data-tooltip="CARROUSEL.tools.reroll"><i class="fa-solid fa-dice-d20"></i></button>
+          <button type="button" data-action="toggleDefeated" data-tooltip="CARROUSEL.tools.defeated"><i class="fa-solid fa-skull"></i></button>
+          <button type="button" data-action="toggleHidden" data-tooltip="CARROUSEL.tools.hidden"><i class="fa-solid fa-eye-slash"></i></button>
+          <button type="button" data-action="removeCombatant" data-tooltip="CARROUSEL.tools.remove"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        {{/if}}
+
+        <div class="cc-init"{{#if this.isGM}}{{#if this.hasInit}} data-action="editInit" data-tooltip="CARROUSEL.tools.editInit"{{/if}}{{/if}}>
+          {{#if this.maskInit}}?{{else if this.hasInit}}{{this.initiative}}{{else}}–{{/if}}
+        </div>
+
+        {{#if this.effects.length}}
+        <div class="cc-effects">
+          {{#each this.effects}}<span class="cc-fx" data-tooltip="{{this.name}}"><img src="{{this.img}}" alt="{{this.name}}">{{#if this.left}}<b>{{this.left}}</b>{{/if}}</span>{{/each}}
+        </div>
+        {{/if}}
+
+        <div class="cc-info">
+          <div class="cc-name">{{this.name}}</div>
+          {{#if this.vitals}}
+            {{#if this.vitals.hp}}
+            <div class="cc-hp" data-level="{{this.vitals.level}}"{{#if this.canEditHp}} data-action="editHp" data-tooltip="CARROUSEL.tools.editHp"{{/if}}>
+              <div class="cc-hp-fill" style="width: {{this.vitals.pct}}%"></div>
+              <span class="cc-hp-text">{{this.vitals.hp.value}}{{#if this.vitals.hp.temp}}<em>+{{this.vitals.hp.temp}}</em>{{/if}} / {{this.vitals.hp.max}}</span>
+            </div>
+            {{/if}}
+            {{#if this.vitals.death}}
+            <div class="cc-death">
+              <span class="ok" data-tooltip="CARROUSEL.deathSuccess">{{#each this.vitals.death.successPips}}<i class="fa-solid {{#if this}}fa-circle-check{{else}}fa-circle{{/if}}"></i>{{/each}}</span>
+              {{#if this.canDeathSave}}<button type="button" class="cc-pip" data-action="deathSave" data-tooltip="CARROUSEL.deathSave"><i class="fa-solid fa-dice-d20"></i></button>{{/if}}
+              <span class="ko" data-tooltip="CARROUSEL.deathFailure">{{#each this.vitals.death.failurePips}}<i class="fa-solid {{#if this}}fa-circle-xmark{{else}}fa-circle{{/if}}"></i>{{/each}}</span>
+            </div>
+            {{/if}}
+            {{#if this.vitals.stats.length}}
+            <div class="cc-stats">
+              {{#each this.vitals.stats}}<span class="cc-stat" data-tooltip="{{this.label}}"><i class="{{this.icon}}"></i>{{this.value}}</span>{{/each}}
+            </div>
+            {{/if}}
+          {{/if}}
+          {{#if this.pips.length}}
+          <div class="cc-pips">
+            {{#each this.pips}}<button type="button" class="cc-pip {{#if this.used}}used{{/if}}" data-action="togglePip" data-pip="{{this.id}}" data-tooltip="{{this.label}}"{{#unless this.canToggle}} disabled{{/unless}}><i class="{{this.icon}}"></i></button>{{/each}}
+          </div>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+</div>
+{{/if}}

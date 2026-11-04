@@ -1,0 +1,4 @@
+node_modules/
+module.zip
+*.tmp
+.DS_Store

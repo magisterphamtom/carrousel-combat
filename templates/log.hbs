@@ -1,0 +1,21 @@
+<div class="cc-log">
+  {{#if hasCombat}}
+    {{#if empty}}
+      <p class="cc-log-empty">{{localize "CARROUSEL.log.empty"}}</p>
+    {{else}}
+      {{#each groups}}
+      <section>
+        <h3>{{localize "CARROUSEL.round"}} {{this.round}}</h3>
+        <ul>
+          {{#each this.items}}
+          <li class="{{this.cls}}"><i class="fa-solid {{this.icon}}"></i><span>{{this.text}}</span><time>{{this.time}}</time></li>
+          {{/each}}
+        </ul>
+      </section>
+      {{/each}}
+    {{/if}}
+    <footer><button type="button" data-action="clearLog"><i class="fa-solid fa-trash"></i> {{localize "CARROUSEL.log.clear"}}</button></footer>
+  {{else}}
+    <p class="cc-log-empty">{{localize "CARROUSEL.log.noCombat"}}</p>
+  {{/if}}
+</div>

@@ -1,0 +1,1247 @@
+/* ==========================================================================
+   Carrousel de Combat — styles
+   Les thèmes ne changent que des variables CSS (--cc-*). Pour créer un thème :
+   copier un bloc [data-theme="..."] ci-dessous et changer les valeurs.
+   ========================================================================== */
+
+/* Variables de thème : portées par tout élément .cc-themed (carrousel, menu, bandeau). */
+.cc-themed {
+  /* Valeurs par défaut = thème « sombre » */
+  --cc-bg: rgba(18, 18, 22, 0.88);
+  --cc-card-bg: #1d1d24;
+  --cc-border: #4a4a58;
+  --cc-accent: #e0b04a;
+  --cc-on-accent: #1a1405;
+  --cc-text: #ececf2;
+  --cc-muted: #9a9aaa;
+  --cc-friendly: #4caf6a;
+  --cc-neutral: #d0b040;
+  --cc-hostile: #c0453f;
+  --cc-hp-high: #3f9b5a;
+  --cc-hp-mid: #d0a02f;
+  --cc-hp-low: #c0453f;
+  --cc-font: var(--font-primary, "Signika", sans-serif);
+  --cc-transform: none;
+  --cc-spacing: 0.02em;
+  --cc-radius: 8px;
+  --cc-face-clip: none;
+  --cc-blur: none;
+  --cc-face-text: var(--cc-text);
+  --cc-face-accent: var(--cc-accent);
+  font-family: var(--cc-font);
+  color: var(--cc-text);
+}
+
+#carrousel-combat {
+  --cc-card-w: 108px;
+  --cc-card-h: 142px;
+
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  max-width: max(360px, calc(100vw - 660px));
+  pointer-events: none;
+  font-family: var(--cc-font);
+  color: var(--cc-text);
+}
+
+#carrousel-combat[data-position="top"] { top: 8px; }
+#carrousel-combat[data-position="bottom"] { bottom: 12px; }
+
+#carrousel-combat[data-size="small"]  { --cc-card-w: 86px;  --cc-card-h: 112px; }
+#carrousel-combat[data-size="medium"] { --cc-card-w: 108px; --cc-card-h: 142px; }
+#carrousel-combat[data-size="large"]  { --cc-card-w: 132px; --cc-card-h: 174px; }
+
+/* ------------------------------ Thèmes ------------------------------ */
+
+.cc-themed[data-cc-theme="fantasy"] {
+  --cc-bg: rgba(40, 28, 18, 0.9);
+  --cc-card-bg: #3a2a1a;
+  --cc-border: #b08d3c;
+  --cc-accent: #f0c860;
+  --cc-on-accent: #2a1c08;
+  --cc-text: #f6ead0;
+  --cc-muted: #c8b48a;
+  --cc-friendly: #6ab04c;
+  --cc-neutral: #e0b84a;
+  --cc-hostile: #b8372f;
+  --cc-hp-high: #5f9a3c;
+  --cc-hp-mid: #d89a2a;
+  --cc-hp-low: #b8372f;
+  --cc-font: "Modesto Condensed", "Palatino Linotype", Georgia, serif;
+  --cc-spacing: 0.03em;
+  --cc-radius: 6px;
+}
+
+.cc-themed[data-cc-theme="annees20"] {
+  --cc-bg: rgba(10, 10, 12, 0.92);
+  --cc-card-bg: #131316;
+  --cc-border: #c9a24a;
+  --cc-accent: #e6c36a;
+  --cc-on-accent: #0c0a05;
+  --cc-text: #f1e6c6;
+  --cc-muted: #a99a74;
+  --cc-friendly: #2f9f7c;
+  --cc-neutral: #c9a24a;
+  --cc-hostile: #a3262f;
+  --cc-hp-high: #1f7a62;
+  --cc-hp-mid: #b8892f;
+  --cc-hp-low: #a3262f;
+  --cc-font: "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
+  --cc-transform: uppercase;
+  --cc-spacing: 0.12em;
+  --cc-radius: 0;
+  --cc-face-clip: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+
+.cc-themed[data-cc-theme="minimal"] {
+  --cc-bg: transparent;
+  --cc-card-bg: rgba(0, 0, 0, 0.55);
+  --cc-border: rgba(255, 255, 255, 0.25);
+  --cc-accent: #ffffff;
+  --cc-on-accent: #111111;
+  --cc-muted: #cfcfcf;
+  --cc-radius: 4px;
+}
+
+/* ------------------------------ Structure ------------------------------ */
+
+#carrousel-combat > * { pointer-events: auto; }
+
+.carrousel-combat .cc-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px 10px;
+  background: var(--cc-bg);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  backdrop-filter: var(--cc-blur);
+}
+
+/* Quand c'est le tour du joueur : tout le cadre s'illumine. */
+.carrousel-combat .cc-bar.my-turn {
+  border-color: var(--cc-accent);
+  animation: cc-bar-glow 1.4s ease-in-out infinite;
+}
+
+.carrousel-combat .cc-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+
+.carrousel-combat .cc-round {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--cc-muted);
+  text-transform: var(--cc-transform);
+  letter-spacing: var(--cc-spacing);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.carrousel-combat .cc-sep { color: var(--cc-border); margin: 0 2px; }
+.carrousel-combat .cc-turnof { color: var(--cc-accent); font-weight: 700; }
+
+.carrousel-combat .cc-yourturn {
+  padding: 1px 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cc-on-accent);
+  background: var(--cc-accent);
+  border-radius: var(--cc-radius);
+  text-transform: var(--cc-transform);
+  letter-spacing: var(--cc-spacing);
+  white-space: nowrap;
+  animation: cc-blink 1.1s ease-in-out infinite;
+}
+
+.carrousel-combat .cc-btn {
+  width: auto;
+  height: 22px;
+  padding: 0 8px;
+  line-height: 20px;
+  background: transparent;
+  color: var(--cc-text);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  font-family: var(--cc-font);
+  font-size: 0.8rem;
+  text-transform: var(--cc-transform);
+  letter-spacing: var(--cc-spacing);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.carrousel-combat .cc-btn:hover { color: var(--cc-accent); border-color: var(--cc-accent); }
+
+.carrousel-combat .cc-btn.cc-pulse {
+  color: var(--cc-on-accent);
+  background: var(--cc-accent);
+  border-color: var(--cc-accent);
+  font-weight: 700;
+  animation: cc-blink 1.1s ease-in-out infinite;
+}
+
+.carrousel-combat.collapsed .cc-track { display: none; }
+.carrousel-combat.collapsed .cc-bar { padding-bottom: 6px; }
+
+.carrousel-combat .cc-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 14px 10px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cc-border) transparent;
+}
+
+/* ------------------------------ Cartes ------------------------------ */
+/* .cc-card porte la taille, l'animation et l'ombre lumineuse (drop-shadow,
+   qui ne se fait pas rogner par le clip-path de .cc-face). */
+
+.carrousel-combat .cc-card {
+  position: relative;
+  flex: 0 0 var(--cc-card-w);
+  height: var(--cc-card-h);
+  cursor: pointer;
+  transition: flex-basis 0.2s ease, height 0.2s ease, transform 0.15s ease, filter 0.15s ease;
+}
+.carrousel-combat .cc-card:hover { transform: translateY(-3px); }
+
+.carrousel-combat .cc-face {
+  position: absolute;
+  inset: 0;
+  background: var(--cc-card-bg);
+  border: 2px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  clip-path: var(--cc-face-clip);
+  overflow: hidden;
+}
+
+.carrousel-combat .cc-card.friendly .cc-face { border-color: var(--cc-friendly); }
+.carrousel-combat .cc-card.neutral  .cc-face { border-color: var(--cc-neutral); }
+.carrousel-combat .cc-card.hostile  .cc-face { border-color: var(--cc-hostile); }
+
+/* Combattant actif : plus grand, bordure d'accent, halo qui pulse, ruban « À jouer ». */
+.carrousel-combat .cc-card.active {
+  flex: 0 0 calc(var(--cc-card-w) * 1.3);
+  height: calc(var(--cc-card-h) * 1.14);
+  z-index: 2;
+  animation: cc-card-glow 1.4s ease-in-out infinite;
+}
+.carrousel-combat .cc-card.active .cc-face {
+  border-color: var(--cc-accent);
+  border-width: 3px;
+}
+.carrousel-combat .cc-card.active .cc-name { font-size: 1.05rem; color: var(--cc-accent); }
+.carrousel-combat .cc-card.active .cc-init { top: 26px; }
+
+.carrousel-combat .cc-ribbon {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 2px 0;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cc-on-accent);
+  background: var(--cc-accent);
+  text-transform: var(--cc-transform);
+  letter-spacing: var(--cc-spacing);
+  z-index: 3;
+}
+
+.carrousel-combat .cc-card.acted { filter: grayscale(0.55) brightness(0.8); }
+.carrousel-combat .cc-card.defeated { filter: grayscale(1) brightness(0.55); }
+.carrousel-combat .cc-card.is-hidden { opacity: 0.6; }
+
+.carrousel-combat .cc-portrait {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+}
+
+.carrousel-combat .cc-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.carrousel-combat .cc-init {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  min-width: 26px;
+  padding: 1px 6px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cc-accent);
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+}
+
+.carrousel-combat .cc-roll {
+  width: auto; height: auto; padding: 0; margin: 0; line-height: 1;
+  background: none; border: none; color: var(--cc-accent); cursor: pointer;
+}
+
+.carrousel-combat .cc-skull {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 0.9rem;
+  color: var(--cc-text);
+  text-shadow: 0 0 4px #000;
+}
+.carrousel-combat .cc-skull { top: 50%; right: 50%; transform: translate(50%, -50%); font-size: 2rem; color: #ddd; }
+
+.carrousel-combat .cc-effects {
+  position: absolute;
+  top: 28px;
+  right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.carrousel-combat .cc-card.active .cc-effects { top: 50px; }
+.carrousel-combat .cc-effects img {
+  width: 18px; height: 18px; border: none; border-radius: 3px; background: rgba(0, 0, 0, 0.6);
+}
+
+.carrousel-combat .cc-info {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 4px 6px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.carrousel-combat .cc-name {
+  font-size: 0.9rem;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: var(--cc-transform);
+  letter-spacing: var(--cc-spacing);
+  text-shadow: 0 1px 3px #000;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.carrousel-combat .cc-hp {
+  position: relative;
+  height: 14px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--cc-border);
+  border-radius: calc(var(--cc-radius) / 2);
+  overflow: hidden;
+}
+.carrousel-combat .cc-hp-fill { height: 100%; background: var(--cc-hp-high); transition: width 0.3s ease; }
+.carrousel-combat .cc-hp[data-level="mid"] .cc-hp-fill { background: var(--cc-hp-mid); }
+.carrousel-combat .cc-hp[data-level="low"] .cc-hp-fill { background: var(--cc-hp-low); }
+.carrousel-combat .cc-hp-text {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0;
+  text-shadow: 0 0 3px #000;
+}
+.carrousel-combat .cc-hp-text em { font-style: normal; color: var(--cc-accent); margin-left: 2px; }
+
+.carrousel-combat .cc-stats { display: flex; justify-content: center; gap: 8px; font-size: 0.75rem; }
+.carrousel-combat .cc-stat { display: inline-flex; align-items: center; gap: 3px; text-shadow: 0 0 3px #000; }
+.carrousel-combat .cc-stat i { color: var(--cc-accent); font-size: 0.7rem; }
+
+/* Décor Années 20 : filet doré intérieur */
+.cc-themed[data-cc-theme="annees20"] .cc-face::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--cc-border);
+  opacity: 0.55;
+  pointer-events: none;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+
+/* ---------------------------- Animations ---------------------------- */
+
+@keyframes cc-card-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px var(--cc-accent)); }
+  50%      { filter: drop-shadow(0 0 16px var(--cc-accent)) drop-shadow(0 0 4px var(--cc-accent)); }
+}
+
+@keyframes cc-bar-glow {
+  0%, 100% { box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55), 0 0 6px var(--cc-accent); }
+  50%      { box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55), 0 0 18px 2px var(--cc-accent); }
+}
+
+@keyframes cc-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrousel-combat .cc-card.active,
+  .carrousel-combat .cc-bar.my-turn,
+  .carrousel-combat .cc-yourturn,
+  .carrousel-combat .cc-btn.cc-pulse { animation: none; }
+  .carrousel-combat .cc-card.active { filter: drop-shadow(0 0 10px var(--cc-accent)); }
+}
+
+/* ------------------- Outils du MJ (barre au survol) ------------------- */
+
+.carrousel-combat .cc-tools {
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 4px;
+  z-index: 4;
+}
+.carrousel-combat .cc-card:hover .cc-tools { display: flex; }
+
+.carrousel-combat .cc-tools button {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  font-size: 0.7rem;
+  color: var(--cc-text);
+  background: rgba(0, 0, 0, 0.78);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  cursor: pointer;
+}
+.carrousel-combat .cc-tools button:hover { color: var(--cc-accent); border-color: var(--cc-accent); }
+
+.carrousel-combat .cc-init[data-action="editInit"] { cursor: pointer; }
+.carrousel-combat .cc-init[data-action="editInit"]:hover { border-color: var(--cc-accent); }
+
+/* ======================= v1.3.0 ======================= */
+
+/* --- Nouveaux thèmes --- */
+
+.cc-themed[data-cc-theme="newyork"] {
+  --cc-bg: rgba(26, 18, 14, 0.92);
+  --cc-card-bg: #20150f;
+  --cc-border: #b07a3c;
+  --cc-accent: #e8a24a;
+  --cc-on-accent: #1a0e05;
+  --cc-text: #f3e3cc;
+  --cc-muted: #b89c7c;
+  --cc-friendly: #5fa07a;
+  --cc-neutral: #d8b44a;
+  --cc-hostile: #b0342c;
+  --cc-hp-high: #5a8f4a;
+  --cc-hp-mid: #c98a2a;
+  --cc-hp-low: #b0342c;
+  --cc-font: "Rockwell", "Courier New", Georgia, serif;
+  --cc-transform: uppercase;
+  --cc-spacing: 0.08em;
+  --cc-radius: 2px;
+}
+
+.cc-themed[data-cc-theme="montagnes"] {
+  --cc-bg: rgba(8, 18, 30, 0.86);
+  --cc-card-bg: #0f1d2c;
+  --cc-border: #7fb6d9;
+  --cc-accent: #bfe6ff;
+  --cc-on-accent: #07131f;
+  --cc-text: #e8f4ff;
+  --cc-muted: #8fb0c8;
+  --cc-friendly: #4fc3a1;
+  --cc-neutral: #9fd0e8;
+  --cc-hostile: #c0455a;
+  --cc-hp-high: #3fa7c9;
+  --cc-hp-mid: #c9a95a;
+  --cc-hp-low: #c0455a;
+  --cc-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --cc-spacing: 0.04em;
+  --cc-radius: 10px;
+  --cc-blur: blur(8px);
+}
+.cc-themed[data-cc-theme="montagnes"] .cc-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(190, 230, 255, 0.2), transparent 40%);
+  pointer-events: none;
+}
+
+/* --- Pastille « Prochain » --- */
+
+.carrousel-combat .cc-nexttag {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 1px 0;
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--cc-text);
+  background: rgba(0, 0, 0, 0.65);
+  border-bottom: 1px solid var(--cc-accent);
+  text-transform: var(--cc-transform);
+  letter-spacing: var(--cc-spacing);
+  z-index: 3;
+}
+.carrousel-combat .cc-card.next .cc-init { top: 20px; }
+.carrousel-combat .cc-card.next .cc-badges { top: 22px; }
+.carrousel-combat .cc-card.next .cc-effects { top: 46px; }
+
+/* --- Pastilles d'icônes (attente, masqué) --- */
+
+.carrousel-combat .cc-badges {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--cc-text);
+  text-shadow: 0 0 4px #000;
+}
+.carrousel-combat .cc-card.active .cc-badges { top: 24px; }
+.carrousel-combat .cc-card.held .cc-face { border-style: dashed; }
+.carrousel-combat .cc-card.held .cc-portrait { filter: saturate(0.5); }
+
+/* --- Pastilles d'actions --- */
+
+.carrousel-combat .cc-pips { display: flex; justify-content: center; gap: 4px; }
+.carrousel-combat .cc-pip {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  font-size: 0.65rem;
+  border-radius: 50%;
+  color: var(--cc-on-accent);
+  background: var(--cc-accent);
+  border: 1px solid var(--cc-accent);
+  cursor: pointer;
+}
+.carrousel-combat .cc-pip.used {
+  color: var(--cc-muted);
+  background: rgba(0, 0, 0, 0.65);
+  border-color: var(--cc-border);
+  opacity: 0.7;
+}
+.carrousel-combat .cc-pip:disabled { cursor: default; }
+
+/* --- PV modifiables par le MJ --- */
+
+.carrousel-combat .cc-hp[data-action="editHp"] { cursor: pointer; }
+.carrousel-combat .cc-hp[data-action="editHp"]:hover { border-color: var(--cc-accent); }
+
+/* --- Menu clic droit --- */
+
+.cc-menu {
+  position: fixed;
+  z-index: 10000;
+  min-width: 200px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  background: var(--cc-card-bg);
+  border: 1px solid var(--cc-accent);
+  border-radius: var(--cc-radius);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6);
+  font-family: var(--cc-font);
+  color: var(--cc-text);
+}
+.cc-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 5px 10px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--cc-radius) / 2);
+  color: var(--cc-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  text-transform: var(--cc-transform);
+  letter-spacing: var(--cc-spacing);
+  cursor: pointer;
+}
+.cc-menu button:hover { background: var(--cc-accent); color: var(--cc-on-accent); }
+.cc-menu i { width: 16px; text-align: center; }
+.cc-menu hr { margin: 3px 0; border: none; border-top: 1px solid var(--cc-border); }
+
+/* --- Bandeau d'annonce du tour --- */
+
+.cc-banner {
+  position: fixed;
+  top: 24%;
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 30px 10px 10px;
+  background: var(--cc-card-bg);
+  border: 2px solid var(--cc-accent);
+  border-radius: var(--cc-radius);
+  box-shadow: 0 0 30px var(--cc-accent);
+  font-family: var(--cc-font);
+  color: var(--cc-text);
+  pointer-events: none;
+  opacity: 0;
+  animation: cc-banner 2.4s ease forwards;
+}
+.cc-banner-portrait {
+  width: 68px;
+  height: 68px;
+  background-size: cover;
+  background-position: center top;
+  border: 2px solid var(--cc-accent);
+  border-radius: var(--cc-radius);
+}
+.cc-banner-text { display: flex; flex-direction: column; }
+.cc-banner-text small {
+  font-size: 0.85rem;
+  color: var(--cc-muted);
+  text-transform: var(--cc-transform);
+  letter-spacing: var(--cc-spacing);
+}
+.cc-banner-text strong {
+  font-size: 1.8rem;
+  line-height: 1.1;
+  color: var(--cc-accent);
+  text-transform: var(--cc-transform);
+  letter-spacing: var(--cc-spacing);
+}
+
+@keyframes cc-banner {
+  0%   { opacity: 0; transform: translate(-50%, -24px); }
+  12%  { opacity: 1; transform: translate(-50%, 0); }
+  80%  { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -8px); }
+}
+@keyframes cc-banner-fade {
+  0%, 100% { opacity: 0; transform: translate(-50%, 0); }
+  12%, 80% { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-banner { animation-name: cc-banner-fade; }
+}
+
+/* --- Mode compact (« ruban ») --- */
+
+#carrousel-combat[data-size="ribbon"] { --cc-card-w: 172px; --cc-card-h: 40px; }
+
+.carrousel-combat[data-size="ribbon"] .cc-track { gap: 6px; padding: 8px 8px 6px; }
+.carrousel-combat[data-size="ribbon"] .cc-card.active {
+  flex-basis: calc(var(--cc-card-w) * 1.12);
+  height: calc(var(--cc-card-h) * 1.15);
+}
+.carrousel-combat[data-size="ribbon"] .cc-shade,
+.carrousel-combat[data-size="ribbon"] .cc-ribbon,
+.carrousel-combat[data-size="ribbon"] .cc-nexttag,
+.carrousel-combat[data-size="ribbon"] .cc-effects,
+.carrousel-combat[data-size="ribbon"] .cc-pips,
+.carrousel-combat[data-size="ribbon"] .cc-stats { display: none; }
+
+.carrousel-combat[data-size="ribbon"] .cc-portrait { right: auto; width: 38px; }
+.carrousel-combat[data-size="ribbon"] .cc-init,
+.carrousel-combat[data-size="ribbon"] .cc-card.active .cc-init,
+.carrousel-combat[data-size="ribbon"] .cc-card.next .cc-init {
+  top: 2px; left: 2px; min-width: 0; padding: 0 4px; font-size: 0.75rem;
+}
+.carrousel-combat[data-size="ribbon"] .cc-info {
+  left: 40px; top: 0; padding: 2px 6px; justify-content: center;
+}
+.carrousel-combat[data-size="ribbon"] .cc-name,
+.carrousel-combat[data-size="ribbon"] .cc-card.active .cc-name { font-size: 0.8rem; text-align: left; }
+.carrousel-combat[data-size="ribbon"] .cc-hp { height: 10px; }
+.carrousel-combat[data-size="ribbon"] .cc-hp-text { font-size: 0.6rem; }
+.carrousel-combat[data-size="ribbon"] .cc-badges,
+.carrousel-combat[data-size="ribbon"] .cc-card.active .cc-badges,
+.carrousel-combat[data-size="ribbon"] .cc-card.next .cc-badges { top: 2px; right: 2px; font-size: 0.7rem; }
+.carrousel-combat[data-size="ribbon"] .cc-skull { font-size: 1.1rem; right: auto; left: 19px; }
+.carrousel-combat[data-size="ribbon"] .cc-tools {
+  top: 50%; left: auto; right: 2px; flex-wrap: nowrap; padding: 0;
+}
+.carrousel-combat[data-size="ribbon"] .cc-tools button { width: 18px; height: 18px; font-size: 0.6rem; }
+
+/* ======================= v1.4.0 ======================= */
+
+/* --- Texte et accent des cartes (restent lisibles sur les thèmes clairs) --- */
+.carrousel-combat .cc-face { color: var(--cc-face-text); }
+.carrousel-combat .cc-init,
+.carrousel-combat .cc-roll,
+.carrousel-combat .cc-card.active .cc-name,
+.carrousel-combat .cc-hp-text em,
+.carrousel-combat .cc-stat i { color: var(--cc-face-accent); }
+.carrousel-combat .cc-tools button:hover { color: var(--cc-face-accent); border-color: var(--cc-face-accent); }
+
+/* --- Déplacer le carrousel / zoom --- */
+.carrousel-combat .cc-head { cursor: grab; user-select: none; }
+.carrousel-combat .cc-head:active { cursor: grabbing; }
+.carrousel-combat .cc-head .cc-btn { cursor: pointer; }
+.carrousel-combat .cc-grip { color: var(--cc-muted); font-size: 0.8rem; padding: 0 2px; }
+.carrousel-combat .cc-zoom { display: inline-flex; gap: 2px; }
+.carrousel-combat .cc-zoomval { min-width: 44px; padding: 0 4px; }
+
+/* ================= Thèmes D&D 5e — fantasy ================= */
+
+/* Parchemin : papier ancien, encre brune, cire rouge (thème clair) */
+.cc-themed[data-cc-theme="parchemin"] {
+  --cc-bg: linear-gradient(180deg, #eadcb9, #d6c196);
+  --cc-card-bg: #cdb88a;
+  --cc-border: #7a5a2a;
+  --cc-accent: #8c1c1c;
+  --cc-on-accent: #fbf3e0;
+  --cc-text: #2e1e0c;
+  --cc-muted: #6b5330;
+  --cc-face-text: #fbf3e0;
+  --cc-face-accent: #f0c860;
+  --cc-friendly: #3f7d3a;
+  --cc-neutral: #b88a1e;
+  --cc-hostile: #9c1f1f;
+  --cc-hp-high: #4d7c34;
+  --cc-hp-mid: #c08a1d;
+  --cc-hp-low: #9c1f1f;
+  --cc-font: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --cc-spacing: 0.02em;
+  --cc-radius: 4px;
+}
+.cc-themed[data-cc-theme="parchemin"] .cc-bar { box-shadow: 0 4px 14px rgba(60, 35, 10, 0.5), inset 0 0 22px rgba(120, 80, 30, 0.25); }
+
+/* Sylvestre : forêt elfique, vert profond et argent */
+.cc-themed[data-cc-theme="sylvestre"] {
+  --cc-bg: rgba(10, 24, 16, 0.9);
+  --cc-card-bg: #14291d;
+  --cc-border: #7fae8a;
+  --cc-accent: #bfe39a;
+  --cc-on-accent: #0c1a10;
+  --cc-text: #e6f2e0;
+  --cc-muted: #8fb598;
+  --cc-friendly: #7fd18a;
+  --cc-neutral: #d9c76a;
+  --cc-hostile: #c0553f;
+  --cc-hp-high: #5fae5c;
+  --cc-hp-mid: #c9b24a;
+  --cc-hp-low: #c0553f;
+  --cc-font: "Palatino Linotype", Georgia, serif;
+  --cc-spacing: 0.04em;
+  --cc-radius: 14px;
+}
+.cc-themed[data-cc-theme="sylvestre"] .cc-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 15% 0%, rgba(191, 227, 154, 0.25), transparent 55%);
+  pointer-events: none;
+}
+
+/* Donjon : pierre grise, lueur de torche */
+.cc-themed[data-cc-theme="donjon"] {
+  --cc-bg: rgba(24, 23, 21, 0.94);
+  --cc-card-bg: #2a2826;
+  --cc-border: #6d675d;
+  --cc-accent: #ff9a3c;
+  --cc-on-accent: #1e1203;
+  --cc-text: #e8e2d6;
+  --cc-muted: #a39b8c;
+  --cc-friendly: #7bb661;
+  --cc-neutral: #d4b24a;
+  --cc-hostile: #c8412f;
+  --cc-hp-high: #6a9a4a;
+  --cc-hp-mid: #d49a2e;
+  --cc-hp-low: #c8412f;
+  --cc-font: "Modesto Condensed", "Trebuchet MS", sans-serif;
+  --cc-transform: uppercase;
+  --cc-spacing: 0.06em;
+  --cc-radius: 2px;
+}
+.cc-themed[data-cc-theme="donjon"] .cc-bar { border: 3px double var(--cc-border); }
+.cc-themed[data-cc-theme="donjon"] .cc-face { border-width: 3px; }
+
+/* Arcane : magie violette, halo et verre dépoli */
+.cc-themed[data-cc-theme="arcane"] {
+  --cc-bg: rgba(18, 12, 36, 0.88);
+  --cc-card-bg: #1d1535;
+  --cc-border: #8a6fd6;
+  --cc-accent: #c9a8ff;
+  --cc-on-accent: #170d33;
+  --cc-text: #efe8ff;
+  --cc-muted: #a99bd0;
+  --cc-friendly: #5fd1b0;
+  --cc-neutral: #e0c46a;
+  --cc-hostile: #e0527a;
+  --cc-hp-high: #6a8cff;
+  --cc-hp-mid: #c9a8ff;
+  --cc-hp-low: #e0527a;
+  --cc-font: "Palatino Linotype", Georgia, serif;
+  --cc-spacing: 0.05em;
+  --cc-radius: 12px;
+  --cc-blur: blur(8px);
+}
+.cc-themed[data-cc-theme="arcane"] .cc-bar { box-shadow: 0 4px 22px rgba(138, 111, 214, 0.45); }
+.cc-themed[data-cc-theme="arcane"] .cc-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 0%, rgba(201, 168, 255, 0.28), transparent 55%);
+  pointer-events: none;
+}
+
+/* Infernal : noir, braise et soufre */
+.cc-themed[data-cc-theme="infernal"] {
+  --cc-bg: rgba(26, 8, 8, 0.92);
+  --cc-card-bg: #2a1010;
+  --cc-border: #a3201a;
+  --cc-accent: #ff6a2b;
+  --cc-on-accent: #200800;
+  --cc-text: #f6dcd0;
+  --cc-muted: #b88a7c;
+  --cc-friendly: #d9a441;
+  --cc-neutral: #e0833a;
+  --cc-hostile: #ff3b30;
+  --cc-hp-high: #c0602a;
+  --cc-hp-mid: #e0833a;
+  --cc-hp-low: #ff3b30;
+  --cc-font: "Modesto Condensed", Georgia, serif;
+  --cc-transform: uppercase;
+  --cc-spacing: 0.08em;
+  --cc-radius: 3px;
+}
+.cc-themed[data-cc-theme="infernal"] .cc-bar { box-shadow: 0 4px 22px rgba(255, 80, 20, 0.4), inset 0 -14px 24px rgba(255, 60, 10, 0.12); }
+
+/* ============ Thèmes L'Appel de Cthulhu — contemporains ============ */
+
+/* Enquête moderne : tableau de bord sombre, accent turquoise */
+.cc-themed[data-cc-theme="moderne"] {
+  --cc-bg: rgba(16, 22, 30, 0.9);
+  --cc-card-bg: #17212d;
+  --cc-border: #3a5068;
+  --cc-accent: #3dd6e0;
+  --cc-on-accent: #04181a;
+  --cc-text: #e7eef6;
+  --cc-muted: #8da2b6;
+  --cc-friendly: #3dd68c;
+  --cc-neutral: #e0c13d;
+  --cc-hostile: #ef5350;
+  --cc-hp-high: #34b37a;
+  --cc-hp-mid: #e0b13d;
+  --cc-hp-low: #ef5350;
+  --cc-font: "Segoe UI", "Inter", "Roboto", sans-serif;
+  --cc-spacing: 0.01em;
+  --cc-radius: 6px;
+}
+
+/* Dossier classifié (style Delta Green) : vert militaire, police à chasse fixe, lignes de balayage */
+.cc-themed[data-cc-theme="classifie"] {
+  --cc-bg: rgba(10, 13, 9, 0.94);
+  --cc-card-bg: #11150f;
+  --cc-border: #4a5b3a;
+  --cc-accent: #a5d44a;
+  --cc-on-accent: #0b1204;
+  --cc-text: #cfe0bd;
+  --cc-muted: #7f9470;
+  --cc-friendly: #7fd16a;
+  --cc-neutral: #d1c04a;
+  --cc-hostile: #d9532f;
+  --cc-hp-high: #7fb348;
+  --cc-hp-mid: #c9a93a;
+  --cc-hp-low: #d9532f;
+  --cc-font: "Consolas", "Courier New", monospace;
+  --cc-transform: uppercase;
+  --cc-spacing: 0.1em;
+  --cc-radius: 0;
+}
+.cc-themed[data-cc-theme="classifie"] .cc-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+/* Néon urbain : nuit de ville, magenta et cyan */
+.cc-themed[data-cc-theme="neon"] {
+  --cc-bg: rgba(8, 6, 16, 0.92);
+  --cc-card-bg: #0f0c20;
+  --cc-border: #ff2bd6;
+  --cc-accent: #00e5ff;
+  --cc-on-accent: #001418;
+  --cc-text: #f2eaff;
+  --cc-muted: #a89bd0;
+  --cc-friendly: #00e5a0;
+  --cc-neutral: #ffe14a;
+  --cc-hostile: #ff3b6b;
+  --cc-hp-high: #00e5a0;
+  --cc-hp-mid: #ffe14a;
+  --cc-hp-low: #ff3b6b;
+  --cc-font: "Segoe UI", Arial, sans-serif;
+  --cc-transform: uppercase;
+  --cc-spacing: 0.14em;
+  --cc-radius: 4px;
+}
+.cc-themed[data-cc-theme="neon"] .cc-bar { box-shadow: 0 0 14px rgba(255, 43, 214, 0.45), inset 0 0 10px rgba(0, 229, 255, 0.22); }
+.cc-themed[data-cc-theme="neon"] .cc-face { box-shadow: 0 0 8px rgba(255, 43, 214, 0.4); }
+
+/* Verre dépoli : style smartphone */
+.cc-themed[data-cc-theme="verre"] {
+  --cc-bg: rgba(36, 36, 42, 0.55);
+  --cc-card-bg: rgba(60, 60, 70, 0.55);
+  --cc-border: rgba(255, 255, 255, 0.22);
+  --cc-accent: #0a84ff;
+  --cc-on-accent: #ffffff;
+  --cc-text: #ffffff;
+  --cc-muted: #c7c7d1;
+  --cc-face-accent: #64b5ff;
+  --cc-friendly: #30d158;
+  --cc-neutral: #ffd60a;
+  --cc-hostile: #ff453a;
+  --cc-hp-high: #30d158;
+  --cc-hp-mid: #ffd60a;
+  --cc-hp-low: #ff453a;
+  --cc-font: "Segoe UI", "SF Pro Text", system-ui, sans-serif;
+  --cc-spacing: 0;
+  --cc-radius: 18px;
+  --cc-blur: blur(20px) saturate(1.5);
+}
+
+/* Dossier de police : papier kraft, machine à écrire, tampon rouge (thème clair) */
+.cc-themed[data-cc-theme="dossier"] {
+  --cc-bg: linear-gradient(180deg, #d9c79b, #c8b17f);
+  --cc-card-bg: #bfa876;
+  --cc-border: #6b5a36;
+  --cc-accent: #b3261e;
+  --cc-on-accent: #fff7ea;
+  --cc-text: #1d170c;
+  --cc-muted: #5a4a2a;
+  --cc-face-text: #fff7ea;
+  --cc-face-accent: #ff8a7a;
+  --cc-friendly: #2f6f3a;
+  --cc-neutral: #9a7a1a;
+  --cc-hostile: #a3201a;
+  --cc-hp-high: #3f7a3a;
+  --cc-hp-mid: #b8861c;
+  --cc-hp-low: #a3201a;
+  --cc-font: "Courier New", Courier, monospace;
+  --cc-transform: uppercase;
+  --cc-spacing: 0.06em;
+  --cc-radius: 2px;
+}
+.cc-themed[data-cc-theme="dossier"] .cc-bar { box-shadow: 0 4px 14px rgba(40, 25, 5, 0.5); }
+
+/* --- Bouton « Terminer le combat » (MJ) --- */
+.carrousel-combat .cc-endcombat:hover { color: var(--cc-hostile); border-color: var(--cc-hostile); }
+
+/* ======================= v1.4.2 : initiative à lancer ======================= */
+
+/* Portrait qui flashe en rouge tant que l'initiative n'est pas lancée */
+.carrousel-combat .cc-rollflash {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 30, 30, 0.6);
+  pointer-events: none;
+  animation: cc-roll-flash 1s ease-in-out infinite;
+}
+
+/* Gros dé semi-transparent au centre du portrait, qui grossit et diminue */
+.carrousel-combat .cc-rollbig {
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  font-size: 1.7rem;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+  opacity: 0.72;
+  cursor: pointer;
+  z-index: 4;
+  animation: cc-roll-pulse 1.1s ease-in-out infinite;
+}
+.carrousel-combat .cc-rollbig:hover { opacity: 1; border-color: #ffffff; }
+
+@keyframes cc-roll-flash {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 1; }
+}
+@keyframes cc-roll-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.82); }
+  50%      { transform: translate(-50%, -50%) scale(1.22); }
+}
+
+.carrousel-combat[data-size="ribbon"] .cc-rollbig {
+  left: 19px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrousel-combat .cc-rollflash { animation: none; opacity: 0.4; }
+  .carrousel-combat .cc-rollbig { animation: none; transform: translate(-50%, -50%); }
+}
+
+/* ======================= v1.5.0 : dégâts, soins, ciblage ======================= */
+
+/* Carte touchée : secousse + flash rouge ; carte soignée : flash vert */
+.carrousel-combat .cc-card.cc-hit { animation: cc-shake 0.45s ease; }
+.carrousel-combat .cc-card.active.cc-hit { animation: cc-shake 0.45s ease, cc-card-glow 1.4s ease-in-out infinite; }
+
+.carrousel-combat .cc-card.cc-hit .cc-face::before,
+.carrousel-combat .cc-card.cc-heal .cc-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: cc-tint 0.8s ease-out forwards;
+}
+.carrousel-combat .cc-card.cc-hit .cc-face::before { background: rgba(255, 30, 30, 0.7); }
+.carrousel-combat .cc-card.cc-heal .cc-face::before { background: rgba(40, 255, 110, 0.55); }
+
+/* Chiffre qui s'envole au-dessus de la carte */
+.carrousel-combat .cc-float {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  z-index: 8;
+  transform: translateX(-50%);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 6px #000, 0 2px 4px #000;
+  animation: cc-float 1.2s ease-out forwards;
+}
+.carrousel-combat .cc-float.dmg { color: #ff5a4d; }
+.carrousel-combat .cc-float.heal { color: #5dff8a; }
+
+@keyframes cc-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px); }
+  30% { transform: translateX(6px); }
+  45% { transform: translateX(-5px); }
+  60% { transform: translateX(4px); }
+  80% { transform: translateX(-2px); }
+}
+@keyframes cc-tint {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes cc-float {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.6); }
+  15% { opacity: 1; transform: translate(-50%, 0) scale(1.25); }
+  70% { opacity: 1; transform: translate(-50%, -22px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -38px) scale(1); }
+}
+
+.carrousel-combat[data-size="ribbon"] .cc-float { font-size: 1.2rem; left: 70%; top: 10%; }
+
+/* Jeton ciblé : repère sur la carte */
+.carrousel-combat .cc-card.targeted .cc-face { box-shadow: inset 0 0 0 2px var(--cc-accent); }
+.carrousel-combat .cc-badges .fa-crosshairs { color: var(--cc-face-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .carrousel-combat .cc-card.cc-hit,
+  .carrousel-combat .cc-card.active.cc-hit { animation: none; }
+}
+
+/* ======================= v1.6.0 : utiles à la table ======================= */
+
+/* --- États (surprise, concentration, états graves CoC7) à gauche de la carte --- */
+.carrousel-combat .cc-states {
+  position: absolute;
+  left: 5px;
+  top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.85rem;
+  color: var(--cc-face-text);
+  text-shadow: 0 0 4px #000, 0 0 2px #000;
+  z-index: 2;
+}
+.carrousel-combat .cc-states .fa-triangle-exclamation { color: #ffd34d; }
+.carrousel-combat .cc-states .fa-hat-wizard { color: var(--cc-face-accent); }
+.carrousel-combat .cc-states .fa-heart-crack,
+.carrousel-combat .cc-states .fa-heart-pulse { color: #ff6b5e; }
+.carrousel-combat .cc-card.active .cc-states { top: 54px; }
+.carrousel-combat .cc-card.next .cc-states { top: 48px; }
+.carrousel-combat[data-size="ribbon"] .cc-states,
+.carrousel-combat[data-size="ribbon"] .cc-card.active .cc-states,
+.carrousel-combat[data-size="ribbon"] .cc-card.next .cc-states {
+  top: auto; bottom: 2px; left: 2px; flex-direction: row; font-size: 0.6rem; gap: 2px;
+}
+
+/* --- Effets avec rounds restants --- */
+.carrousel-combat .cc-fx { position: relative; display: block; width: 18px; height: 18px; }
+.carrousel-combat .cc-fx img { width: 100%; height: 100%; border: none; border-radius: 3px; background: rgba(0, 0, 0, 0.6); }
+.carrousel-combat .cc-fx b {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  min-width: 12px;
+  padding: 0 2px;
+  font-size: 0.6rem;
+  line-height: 12px;
+  text-align: center;
+  color: var(--cc-on-accent);
+  background: var(--cc-accent);
+  border-radius: 6px;
+}
+
+/* --- Jets contre la mort (D&D 5e) --- */
+.carrousel-combat .cc-death { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.65rem; }
+.carrousel-combat .cc-death .ok { color: #6dff9a; }
+.carrousel-combat .cc-death .ko { color: #ff6b5e; }
+.carrousel-combat .cc-death i { margin: 0 1px; text-shadow: 0 0 3px #000; }
+.carrousel-combat .cc-death .cc-pip { width: 18px; height: 18px; }
+.carrousel-combat[data-size="ribbon"] .cc-death { display: none; }
+
+/* --- Rappel de concentration sous le chiffre de dégâts --- */
+.carrousel-combat .cc-float-note {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  z-index: 8;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--cc-on-accent);
+  background: var(--cc-accent);
+  border-radius: var(--cc-radius);
+  pointer-events: none;
+  animation: cc-note 3.2s ease forwards;
+}
+@keyframes cc-note {
+  0% { opacity: 0; transform: translate(-50%, 8px); }
+  10%, 85% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; }
+}
+
+/* --- Chronomètre de tour --- */
+.carrousel-combat .cc-timebar {
+  position: relative;
+  height: 14px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--cc-border);
+  border-radius: calc(var(--cc-radius) / 2);
+  overflow: hidden;
+}
+.carrousel-combat .cc-timefill {
+  height: 100%;
+  width: 100%;
+  background: var(--cc-accent);
+  transition: width 0.25s linear;
+}
+.carrousel-combat .cc-timebar.low .cc-timefill { background: var(--cc-hp-low); animation: cc-blink 0.7s ease-in-out infinite; }
+.carrousel-combat .cc-timebar.over .cc-timefill { background: var(--cc-hp-low); }
+.carrousel-combat .cc-timetext {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 3px #000, 0 0 2px #000;
+}
+.carrousel-combat .cc-timebar.over .cc-timetext { animation: cc-blink 0.7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .carrousel-combat .cc-timebar.low .cc-timefill,
+  .carrousel-combat .cc-timebar.over .cc-timetext { animation: none; }
+  .carrousel-combat .cc-float-note { animation-duration: 0.01s; opacity: 1; }
+}
+
+/* ======================= v1.7.0 : stream ======================= */
+.carrousel-combat .cc-card.mystery .cc-portrait { filter: brightness(0) contrast(1.2); }
+.carrousel-combat .cc-card.mystery .cc-states,
+.carrousel-combat .cc-card.mystery .cc-fx { display: none; }
+
+.carrousel-combat.cc-stream .cc-head .cc-btn,
+.carrousel-combat.cc-stream .cc-head .cc-zoom,
+.carrousel-combat.cc-stream .cc-grip,
+.carrousel-combat.cc-stream .cc-tools,
+.carrousel-combat.cc-stream .cc-yourturn { display: none !important; }
+.carrousel-combat.cc-stream .cc-card,
+.carrousel-combat.cc-stream .cc-bar { pointer-events: none; }
+.carrousel-combat.cc-stream .cc-head { justify-content: center; font-size: 1.15rem; }
+.cc-banner.cc-stream-banner { transform: scale(1.35); transform-origin: top center; }
+
+/* ======================= v1.8.0 : mini-fiche et journal ======================= */
+
+.cc-sheet {
+  position: fixed;
+  z-index: 1000;
+  width: 230px;
+  padding: 10px 12px;
+  color: var(--cc-text);
+  background: var(--cc-bg);
+  border: 2px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(var(--cc-blur, 0px));
+  pointer-events: none;
+  font-size: 0.8rem;
+  animation: cc-sheet-in 0.15s ease-out;
+}
+@keyframes cc-sheet-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.cc-sheet header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cc-sheet strong { font-size: 0.95rem; color: var(--cc-accent); }
+.cc-sheet-pic { flex: none; width: 34px; height: 34px; background-size: cover; background-position: center top; border: 1px solid var(--cc-border); border-radius: calc(var(--cc-radius) / 2); }
+.cc-sheet-hp { position: relative; height: 16px; margin-bottom: 8px; overflow: hidden; background: rgba(0, 0, 0, 0.5); border-radius: 8px; }
+.cc-sheet-hp span { position: absolute; inset: 0 auto 0 0; background: var(--cc-hp-high); }
+.cc-sheet-hp.mid span { background: var(--cc-hp-mid); }
+.cc-sheet-hp.low span { background: var(--cc-hp-low); }
+.cc-sheet-hp em { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 700; color: #fff; text-shadow: 0 0 3px #000; }
+.cc-sheet section { margin-top: 6px; }
+.cc-sheet h4 { margin: 0 0 3px; font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.7; border: none; }
+.cc-sheet-rows > div { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; border-bottom: 1px dotted rgba(255, 255, 255, 0.15); }
+.cc-sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px 6px; }
+.cc-sheet-grid > div { display: flex; justify-content: space-between; gap: 4px; }
+.cc-sheet span { opacity: 0.8; }
+.cc-sheet b { font-weight: 700; }
+.cc-sheet-fx { margin: 8px 0 0; font-size: 0.72rem; font-style: italic; opacity: 0.85; }
+
+.carrousel-combat-log .window-content { padding: 0; background: var(--cc-bg); color: var(--cc-text); }
+.cc-log { display: flex; flex-direction: column; height: 100%; padding: 8px 10px; overflow-y: auto; }
+.cc-log section { margin-bottom: 10px; }
+.cc-log h3 { margin: 0 0 4px; padding-bottom: 2px; font-size: 0.85rem; color: var(--cc-accent); border-bottom: 1px solid var(--cc-border); }
+.cc-log ul { margin: 0; padding: 0; list-style: none; }
+.cc-log li { display: flex; align-items: baseline; gap: 8px; padding: 2px 0; font-size: 0.85rem; }
+.cc-log li i { flex: none; width: 16px; text-align: center; }
+.cc-log li span { flex: 1; }
+.cc-log li time { flex: none; font-size: 0.7rem; opacity: 0.55; }
+.cc-log li.dmg i, .cc-log li.defeat i { color: #ff6b5e; }
+.cc-log li.heal i, .cc-log li.revive i { color: #6dff9a; }
+.cc-log li.turn i, .cc-log li.round i { color: var(--cc-accent); }
+.cc-log li.round span { font-weight: 700; }
+.cc-log-empty { margin: 24px 8px; text-align: center; opacity: 0.7; }
+.cc-log footer { margin-top: auto; padding-top: 6px; text-align: right; }
