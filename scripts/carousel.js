@@ -444,7 +444,7 @@ export class CarrouselCombat extends HandlebarsApplicationMixin(ApplicationV2) {
     this._stopTimer();
     if (!bar) return;
     this._updateTimer(bar);
-    this._tick = setInterval(() => this._updateTimer(bar), 250);
+    this._tick = setInterval(() => this._updateTimer(bar), 1000); // 1 fois par seconde : la barre glisse en CSS
   }
 
   _updateTimer(bar) {

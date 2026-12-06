@@ -124,7 +124,8 @@
 /* Quand c'est le tour du joueur : tout le cadre s'illumine. */
 .carrousel-combat .cc-bar.my-turn {
   border-color: var(--cc-accent);
-  animation: cc-bar-glow 1.4s ease-in-out infinite;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55), 0 0 10px var(--cc-accent);
+  animation: cc-bar-glow 1.4s ease-in-out 3;
 }
 
 .carrousel-combat .cc-head {
@@ -157,7 +158,7 @@
   text-transform: var(--cc-transform);
   letter-spacing: var(--cc-spacing);
   white-space: nowrap;
-  animation: cc-blink 1.1s ease-in-out infinite;
+  animation: cc-blink 1.1s ease-in-out 3;
 }
 
 .carrousel-combat .cc-btn {
@@ -183,7 +184,7 @@
   background: var(--cc-accent);
   border-color: var(--cc-accent);
   font-weight: 700;
-  animation: cc-blink 1.1s ease-in-out infinite;
+  animation: cc-blink 1.1s ease-in-out 3;
 }
 
 .carrousel-combat.collapsed .cc-track { display: none; }
@@ -232,7 +233,8 @@
   flex: 0 0 calc(var(--cc-card-w) * 1.3);
   height: calc(var(--cc-card-h) * 1.14);
   z-index: 2;
-  animation: cc-card-glow 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px var(--cc-accent));
+  animation: cc-card-glow 1.4s ease-in-out 3;
 }
 .carrousel-combat .cc-card.active .cc-face {
   border-color: var(--cc-accent);
@@ -955,7 +957,8 @@
   inset: 0;
   background: rgba(255, 30, 30, 0.6);
   pointer-events: none;
-  animation: cc-roll-flash 1s ease-in-out infinite;
+  opacity: 0.35;
+  animation: cc-roll-flash 1s ease-in-out 3;
 }
 
 /* Gros dé semi-transparent au centre du portrait, qui grossit et diminue */
@@ -977,7 +980,8 @@
   opacity: 0.72;
   cursor: pointer;
   z-index: 4;
-  animation: cc-roll-pulse 1.1s ease-in-out infinite;
+  transform: translate(-50%, -50%);
+  animation: cc-roll-pulse 1.1s ease-in-out 3;
 }
 .carrousel-combat .cc-rollbig:hover { opacity: 1; border-color: #ffffff; }
 
@@ -1007,7 +1011,7 @@
 
 /* Carte touchée : secousse + flash rouge ; carte soignée : flash vert */
 .carrousel-combat .cc-card.cc-hit { animation: cc-shake 0.45s ease; }
-.carrousel-combat .cc-card.active.cc-hit { animation: cc-shake 0.45s ease, cc-card-glow 1.4s ease-in-out infinite; }
+.carrousel-combat .cc-card.active.cc-hit { animation: cc-shake 0.45s ease, cc-card-glow 1.4s ease-in-out 2; }
 
 .carrousel-combat .cc-card.cc-hit .cc-face::before,
 .carrousel-combat .cc-card.cc-heal .cc-face::before {
@@ -1157,9 +1161,9 @@
   height: 100%;
   width: 100%;
   background: var(--cc-accent);
-  transition: width 0.25s linear;
+  transition: width 1s linear;
 }
-.carrousel-combat .cc-timebar.low .cc-timefill { background: var(--cc-hp-low); animation: cc-blink 0.7s ease-in-out infinite; }
+.carrousel-combat .cc-timebar.low .cc-timefill { background: var(--cc-hp-low); animation: cc-blink 0.7s ease-in-out 6; }
 .carrousel-combat .cc-timebar.over .cc-timefill { background: var(--cc-hp-low); }
 .carrousel-combat .cc-timetext {
   position: absolute;
@@ -1172,7 +1176,7 @@
   color: #ffffff;
   text-shadow: 0 0 3px #000, 0 0 2px #000;
 }
-.carrousel-combat .cc-timebar.over .cc-timetext { animation: cc-blink 0.7s ease-in-out infinite; }
+.carrousel-combat .cc-timebar.over .cc-timetext { animation: cc-blink 0.7s ease-in-out 4; }
 
 @media (prefers-reduced-motion: reduce) {
   .carrousel-combat .cc-timebar.low .cc-timefill,
